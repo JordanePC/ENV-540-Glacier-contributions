@@ -53,10 +53,11 @@ src/
   benchmark.py          training and inference timings, one job at a time
   plots/                report figures (shared modules imported from src/)
     plot_dataset.py       Fig. 1: acquisition timeline per glacier and sensor
-    plot_curves.py        Fig. 2: validation curves of the model comparison
-    plot_confusion.py     Fig. 3: test confusion matrices of the main steps
-    plot_predictions.py   Fig. 4: predictions on one test image per glacier
-    plot_area_fits.py     Fig. 5, Table 3: glacier-area trends (degree by BIC, bootstrap CI)
+    plot_class_balance.py Fig. 2: class proportions (training, mixed crops, validation, test)
+    plot_curves.py        Fig. 3: validation curves of the model comparison
+    plot_confusion.py     Fig. 4: test confusion matrices of the main steps
+    plot_predictions.py   Fig. 5: predictions on one test image per glacier
+    plot_area_fits.py     Fig. 6, Table 3: glacier-area trends (degree by BIC, bootstrap CI)
     visualise_loocv.py    Table 2: cross-validation results
 tests/                  unit tests (split, crops, metrics, rock-map correction)
 notebooks/              data exploration
@@ -172,6 +173,7 @@ python src/metrics_table.py
 
 # report figures
 python src/plots/plot_dataset.py
+python src/plots/plot_class_balance.py
 python src/plots/plot_curves.py
 python src/plots/plot_confusion.py
 python src/plots/plot_predictions.py
@@ -182,13 +184,14 @@ python src/plots/plot_area_fits.py
 |---|---|---|
 | Data: scene and pixel counts | `data_balance.py`, `pixel_balance.py` | `outputs/data_balance/` |
 | Fig. 1: acquisition timeline | `plots/plot_dataset.py` | `outputs/dataset/dataset_timeline.png` |
-| Fig. 2: validation curves | `plots/plot_curves.py` | `outputs/curves/validation_curves.png` |
+| Fig. 2: class balance | `plots/plot_class_balance.py` | `outputs/data_balance/class_balance.{png,csv}` |
+| Fig. 3: validation curves | `plots/plot_curves.py` | `outputs/curves/validation_curves.png` |
 | Table 1: val/test IoU, κ, R→G; Sec. 3.5: cost | `metrics_table.py`, `benchmark.py` | `outputs/metrics/metrics.md` |
 | Table 1 (rock-map row), Sec. 3.3 | `temporal_rock.py` | `outputs/temporal_rock/summary.csv` |
-| Fig. 3: confusion matrices | `plots/plot_confusion.py` | `outputs/confusion/confusion_steps.png` |
-| Fig. 4: example predictions | `plots/plot_predictions.py` | `outputs/predictions/predictions.png` |
+| Fig. 4: confusion matrices | `plots/plot_confusion.py` | `outputs/confusion/confusion_steps.png` |
+| Fig. 5: example predictions | `plots/plot_predictions.py` | `outputs/predictions/predictions.png` |
 | Table 2: cross-validation | `optimisation.py`, `plots/visualise_loocv.py` | `runs/logo_cv/` |
-| Fig. 5, Table 3: area trends | `plots/plot_area_fits.py` | `outputs/area_evolution/area_fits.{png,csv}` |
+| Fig. 6, Table 3: area trends | `plots/plot_area_fits.py` | `outputs/area_evolution/area_fits.{png,csv}` |
 | Sec. 4: area error per sensor | `area_evolution.py` | `outputs/area_evolution/errors_report.csv` |
 
 ## Tests
