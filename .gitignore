@@ -1,0 +1,22 @@
+# Data and environment (not versioned)
+data/
+.venv/
+*.pdf
+
+# Training outputs
+checkpoints/
+runs/
+outputs/
+*.pt
+*.pth
+*.log
+
+# Python / notebooks
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# OS / editors
+.DS_Store
+.vscode/
+.idea/
