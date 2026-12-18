@@ -202,10 +202,16 @@ def config_rows(name, runs, rng):
     areas are averaged over the runs before computing the area bias and trend."""
     res = [json.load(open(r / "temporal.json")) for r in runs]
     dfs = [pd.read_csv(r / "temporal_per_image.csv").query("not first_year") for r in runs]
-    base = dfs[0].copy()
+    # CSV row order may differ between runs. Match each scene by its stem.
+    dfs = [d.set_index("stem") for d in dfs]
+    if any(not d.index.is_unique for d in dfs):
+        raise ValueError(f"Duplicate scenes for {name}")
+    if any(not d.index.sort_values().equals(dfs[0].index.sort_values()) for d in dfs[1:]):
+        raise ValueError(f"Test scenes differ between runs for {name}")
+    base = dfs[0].reset_index()
     base["date"] = pd.to_datetime(base.date)
     for k in METHODS:
-        base[k] = np.mean([d[f"area_pred_{k}"].values for d in dfs], 0)
+        base[k] = np.mean([d.loc[base.stem, f"area_pred_{k}"].values for d in dfs], 0)
     rows = []
     for k in METHODS:
         def agg(key, g="all"):

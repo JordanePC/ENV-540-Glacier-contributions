@@ -16,6 +16,29 @@ test glaciers, Columbia (COL) and Mapple, over the years.
 
 Mean ± std over 3 seeds, pixels pooled over the 95 test images.
 
+### Reading the report results
+
+The table above pools intersections and unions before division. Giving each
+scene equal weight instead yields mean glacier IoUs of 0.734, 0.769 and 0.944
+for the last three rows (see `glacier_iou_img` in the temporal summary).
+For baseline SegFormer, glacier IoU and four-class Cohen’s κ are 0.894/0.896
+on augmented training crops and 0.838/0.829 on full validation scenes.
+The training scores are indicative because the model updates during the epoch.
+
+For each scene we average predicted areas across seeds before computing
+100 × (prediction − reference) / reference. With the rock map, mean signed
+bias is +1.05% for Columbia and −0.90% for Mapple. Mean absolute percentage
+error is 1.86% and 1.15%, respectively, or about 1.5% across all 95 scenes.
+
+The corrections are retrospective. The temporal mean uses predictions from
+all dates. The rock map falls back to it where fewer than three valid
+first-year labels are available. Neither correction uses later labels.
+Sentinel-1 starts in December 2015 at Columbia and July 2016 at Mapple,
+so date and sensor effects are difficult to separate.
+
+Use the main branch for the figure scripts. The v1.0 release provides the
+seed 0 checkpoint and results and predates the class balance plot.
+
 ## Quick start: evaluate the final model without training
 
 The weights of the final model (SegFormer + mixed crops + first year, seed 0) are
@@ -186,13 +209,13 @@ python src/plots/plot_area_fits.py
 | Fig. 1: acquisition timeline | `plots/plot_dataset.py` | `outputs/dataset/dataset_timeline.png` |
 | Fig. 2: class balance | `plots/plot_class_balance.py` | `outputs/data_balance/class_balance.{png,csv}` |
 | Fig. 3: validation curves | `plots/plot_curves.py` | `outputs/curves/validation_curves.png` |
-| Table 1: val/test IoU, κ, R→G; Sec. 3.5: cost | `metrics_table.py`, `benchmark.py` | `outputs/metrics/metrics.md` |
+| Table 1: val/test IoU, κ, R→G; Sec. 4.5: cost | `metrics_table.py`, `benchmark.py` | `outputs/metrics/metrics.md` |
 | Table 1 (rock-map row), Sec. 3.3 | `temporal_rock.py` | `outputs/temporal_rock/summary.csv` |
 | Fig. 4: confusion matrices | `plots/plot_confusion.py` | `outputs/confusion/confusion_steps.png` |
 | Fig. 5: example predictions | `plots/plot_predictions.py` | `outputs/predictions/predictions.png` |
 | Table 2: cross-validation | `optimisation.py`, `plots/visualise_loocv.py` | `runs/logo_cv/` |
 | Fig. 6, Table 3: area trends | `plots/plot_area_fits.py` | `outputs/area_evolution/area_fits.{png,csv}` |
-| Sec. 4: area error per sensor | `area_evolution.py` | `outputs/area_evolution/errors_report.csv` |
+| Sec. 5.2: area error per sensor | `area_evolution.py` | `outputs/area_evolution/errors_report.csv` |
 
 ## Tests
 

@@ -34,11 +34,20 @@ N_BOOT = 2000
 
 
 def load(prefix, method):
-    dfs = [pd.read_csv(p).query("not first_year") for s in range(3)
-           if (p := RUNS / f"{prefix}_s{s}" / "temporal_per_image.csv").exists()]
-    d = dfs[0][["stem", "glacier", "date", "sensor", "area_true_km2"]].copy()
+    # Table 3 reports three seeds. A partial run would change the estimates.
+    dfs = []
+    for seed in range(3):
+        path = RUNS / f"{prefix}_s{seed}" / "temporal_per_image.csv"
+        frame = pd.read_csv(path).query("not first_year").set_index("stem")
+        if not frame.index.is_unique:
+            raise ValueError(f"Duplicate scenes in {path}")
+        if dfs and not frame.index.sort_values().equals(dfs[0].index.sort_values()):
+            raise ValueError(f"Test scenes differ between seeds in {path}")
+        dfs.append(frame)
+    d = dfs[0][["glacier", "date", "sensor", "area_true_km2"]].copy()
     d["date"] = pd.to_datetime(d.date)
-    d["pred"] = np.mean([x[f"area_pred_{method}"].values for x in dfs], 0)
+    d["pred"] = np.mean([x.loc[d.index, f"area_pred_{method}"].values for x in dfs], 0)
+    d = d.reset_index()
     return d
 
 
